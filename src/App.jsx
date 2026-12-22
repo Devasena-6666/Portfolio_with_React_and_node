@@ -645,7 +645,7 @@
 
 // export default App;
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
 
 function App() {
@@ -680,37 +680,25 @@ function App() {
     },
   ];
 
-  const projects = [
-    {
-      icon: "fa-car-burst",
-      title: "Intelligent Vehicle Insurance Claim Recommendation and Cost Estimator",
-      description:
-        "An AI-powered application that detects vehicle damage, predicts repair costs, and recommends insurance claim approval using Machine Learning and Flask.",
-      technologies: [
-        "Python", "Flask", "Machine Learning", "OpenCV",
-        "Scikit-learn", "Pandas", "NumPy", "HTML", "CSS",
-      ],
-      link: "https://github.com/Devasena-6666/Intelligent-recommendation-system",
-    },
-    {
-      icon: "fa-bus",
-      title: "Smart Bus Crowd Prediction System",
-      description:
-        "A computer vision based smart transportation system that predicts passenger crowd levels using AI while tracking buses in real time.",
-      technologies: [
-        "Python", "YOLO", "OpenCV", "Flask", "Machine Learning",
-      ],
-      link: "https://github.com/Devasena-6666/Bus_Crowd_prediction",
-    },
-    {
-      icon: "fa-users-gear",
-      title: "Employee Management System",
-      description:
-        "A web application for managing employee information using CRUD operations with Flask and SQL.",
-      technologies: ["Python", "Flask", "SQL", "HTML", "CSS"],
-      link: "https://github.com/Devasena-6666/Employee-Management-System",
-    },
-  ];
+  const [projects, setProjects] = useState([]);
+  const [projectStatus, setProjectStatus] = useState("loading");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/projects", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load projects");
+        return response.json();
+      })
+      .then((data) => {
+        setProjects(data);
+        setProjectStatus("ready");
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") setProjectStatus("error");
+      });
+    return () => controller.abort();
+  }, []);
 
   const skills = [
     {
@@ -985,9 +973,12 @@ function App() {
           <p className="section-eyebrow">My Work</p>
           <h2 className="section-title">Featured Projects</h2>
 
+          {projectStatus === "loading" && <p role="status">Loading projects…</p>}
+          {projectStatus === "error" && <p role="alert">Unable to load projects. Please refresh the page.</p>}
+          {projectStatus === "ready" && projects.length === 0 && <p>No projects yet.</p>}
           <div className="project-grid">
             {projects.map((project) => (
-              <article className="project-card" key={project.title}>
+              <article className="project-card" key={project.id}>
                 <div className="project-icon">
                   <i className={`fa-solid ${project.icon}`}></i>
                 </div>

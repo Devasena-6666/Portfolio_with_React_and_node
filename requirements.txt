@@ -1,0 +1,11 @@
+# Portfolio project requirements
+# Node.js >= 22.13.0 (Node.js 24 recommended)
+# npm (included with Node.js)
+# SQLite is provided by Node.js via node:sqlite.
+
+# JavaScript dependencies are listed in package.json and package-lock.json.
+# Install with:
+# npm ci
+#
+# Start the frontend and backend:
+# npm run dev

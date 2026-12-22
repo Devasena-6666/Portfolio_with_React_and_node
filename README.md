@@ -1,16 +1,23 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite frontend with an Express API and a local SQLite database.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Node.js 22.13 or newer (Node 24 recommended) and npm. The backend uses the built-in node:sqlite module.
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Run `npm install`.
+2. Run `npm run dev`.
+3. Open the Vite URL printed in the terminal. The API runs at http://localhost:3001/api/projects and Vite proxies /api requests to it.
 
-## Expanding the ESLint configuration
+The database is created at data/portfolio.sqlite on first startup. Two projects from the original portfolio are seeded in server/db.js. Existing rows are retained on restart. Project technologies are stored as JSON arrays.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Production
+
+Run `npm run build`, then `npm start`. Open http://localhost:3001. Set PORT to change the server port.
+
+## Editing projects
+
+Edit the seed data in server/db.js before the database is first created, or update rows in the SQLite database directly. The API returns the stored projects in ID order.
